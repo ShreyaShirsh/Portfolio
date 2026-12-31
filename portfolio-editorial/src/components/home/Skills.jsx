@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { skillGroups } from "../../data/skills.js";
 import TextReveal from "../ui/TextReveal.jsx";
 import Float from "../ui/Float.jsx";
-import { useTheme } from "../../lib/theme.jsx";
 
 const EASE = [0.22, 1, 0.36, 1];
 const LOGO_STEP = 0.09; // seconds between logos floating up
@@ -16,9 +15,8 @@ const slide = {
   exit: (dir) => ({ x: dir > 0 ? -140 : 140, opacity: 0, transition: { duration: 0.28, ease: EASE } }),
 };
 
-function SkillTile({ item, i, count, light }) {
-  const { Icon, name } = item;
-  const color = light ? item.light ?? item.color : item.color;
+function SkillTile({ item, i, count }) {
+  const { Icon, color, name } = item;
   return (
     <div className="flex w-[5.25rem] flex-col items-center gap-3 sm:w-28">
       {/* 1. the logo floats up from below… */}
@@ -62,8 +60,6 @@ export default function Skills() {
   const inView = useInView(stageRef, { once: true, amount: 0.3 });
   const count = skillGroups.length;
   const group = skillGroups[index];
-  const light = useTheme().theme === "light";
-  const accentOf = (g) => (light ? g.accentLight ?? g.accent : g.accent);
 
   const step = useCallback((d) => setSlide(([i]) => [(i + d + count) % count, d]), [count]);
   const goTo = (j) => setSlide(([i]) => (j === i ? [i, 0] : [j, j > i ? 1 : -1]));
@@ -109,7 +105,7 @@ export default function Skills() {
                 <motion.span
                   layoutId="skills-tab"
                   className="absolute inset-0 rounded-full"
-                  style={{ background: accentOf(g) }}
+                  style={{ background: g.accent }}
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 />
               )}
@@ -125,7 +121,7 @@ export default function Skills() {
           aria-roledescription="carousel"
           aria-label="What I do: swipe or use the arrow keys to see more skills"
           className="relative min-h-[520px] rounded-[2rem] border border-line p-5 outline-none focus-visible:ring-1 focus-visible:ring-ink/40 sm:min-h-[460px] sm:p-10 lg:min-h-[380px]"
-          style={{ background: `radial-gradient(ellipse 70% 80% at 0% 0%, ${accentOf(group)}1f, transparent 70%)` }}
+          style={{ background: `radial-gradient(ellipse 70% 80% at 0% 0%, ${group.accent}1f, transparent 70%)` }}
         >
           <AnimatePresence mode="wait" custom={dir}>
             {inView && (
@@ -150,7 +146,7 @@ export default function Skills() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, ease: EASE }}
                       className="font-display text-[clamp(1.75rem,4vw,3rem)] leading-none"
-                      style={{ color: accentOf(group) }}
+                      style={{ color: group.accent }}
                     >
                       {group.title}
                     </motion.h3>
@@ -163,7 +159,7 @@ export default function Skills() {
 
                 <div className="flex flex-wrap justify-center gap-x-3 gap-y-7 sm:justify-start sm:gap-x-8 sm:gap-y-8">
                   {group.items.map((item, i) => (
-                    <SkillTile key={item.name} item={item} i={i} count={group.items.length} light={light} />
+                    <SkillTile key={item.name} item={item} i={i} count={group.items.length} />
                   ))}
                 </div>
               </motion.div>

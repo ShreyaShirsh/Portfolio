@@ -118,7 +118,3 @@ export function getAdjacentProjects(slug) {
   const next = projects[(index + 1) % projects.length];
   return { prev, next };
 }
-
-// Each cover has a light-theme twin next to it: name-cover.svg -> name-cover-light.svg.
-export const coverFor = (project, theme) =>
-  project.cover && theme === "light" ? project.cover.replace(/\.svg$/, "-light.svg") : project.cover;

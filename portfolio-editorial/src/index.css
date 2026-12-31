@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  /* Light theme (default): warm cream paper and deep warm-charcoal ink.
+  /* Warm cream paper and deep warm-charcoal ink.
      Colours are RGB triplets so Tailwind opacity modifiers keep working. */
   color-scheme: light;
   --ink: 40 35 31;
@@ -25,25 +25,6 @@
   --stack-dim: #e6dccd;
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: 245 245 242;
-  --paper: 18 21 28;
-  --muted: 138 138 134;
-  --line: rgba(245, 245, 242, 0.14);
-  --tone-about: #151a24;
-  --tone-work: #181b27;
-  --tone-skills: #141d22;
-  --tone-experience: #1a1a24;
-  --tone-contact: #171c26;
-  --glow-about: rgba(156, 148, 207, 0.1);
-  --glow-work: rgba(120, 150, 210, 0.1);
-  --glow-skills: rgba(127, 184, 168, 0.11);
-  --glow-experience: rgba(217, 185, 138, 0.09);
-  --glow-contact: rgba(200, 150, 180, 0.1);
-  --stack-shadow: rgba(0, 0, 0, 0.35);
-  --stack-dim: #0b0d12;
-}
 
 html {
   scroll-behavior: smooth;

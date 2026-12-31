@@ -9,7 +9,7 @@ import StackSection from "../components/ui/StackSection.jsx";
 import { pageTransition } from "../lib/motion.js";
 
 // The home page is a stack of "pages": each one pins in place while the
-// next slides up over it. Tones and glows are theme variables (index.css):
+// next slides up over it. Tones and glows are colour variables (index.css):
 // close shades so the layers stay calm, each with a faint glow of its own.
 const page = (id) => ({ tone: `var(--tone-${id})`, glow: `var(--glow-${id})` });
 const PAGES = [

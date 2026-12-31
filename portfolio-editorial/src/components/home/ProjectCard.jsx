@@ -4,12 +4,9 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import PlaceholderImage from "../ui/PlaceholderImage.jsx";
 import { fadeUp } from "../../lib/motion.js";
-import { useTheme } from "../../lib/theme.jsx";
-import { coverFor } from "../../data/projects.js";
 
 export default function ProjectCard({ project }) {
   const [hovered, setHovered] = useState(false);
-  const { theme } = useTheme();
 
   return (
     <motion.div variants={fadeUp}>
@@ -30,7 +27,7 @@ export default function ProjectCard({ project }) {
               >
                 {project.cover ? (
                   <img
-                    src={coverFor(project, theme)}
+                    src={project.cover}
                     alt={`${project.name} cover`}
                     loading="lazy"
                     className="h-full w-full border border-line object-cover"

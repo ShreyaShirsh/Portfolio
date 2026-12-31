@@ -1,8 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
-import { coverFor, getAdjacentProjects, getProjectBySlug } from "../data/projects.js";
-import { useTheme } from "../lib/theme.jsx";
+import { getAdjacentProjects, getProjectBySlug } from "../data/projects.js";
 import TextReveal from "../components/ui/TextReveal.jsx";
 import ImageReveal from "../components/ui/ImageReveal.jsx";
 import PlaceholderImage from "../components/ui/PlaceholderImage.jsx";
@@ -24,7 +23,6 @@ const STORY_SECTIONS = (project) => [
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const { theme } = useTheme();
   const project = getProjectBySlug(slug);
 
   if (!project) return <Navigate to="/" replace />;
@@ -62,7 +60,7 @@ export default function ProjectDetail() {
           <ImageReveal className="mt-16 aspect-[16/9] w-full">
             {project.cover ? (
               <img
-                src={coverFor(project, theme)}
+                src={project.cover}
                 alt={`${project.name} cover`}
                 className="h-full w-full border border-line object-cover"
               />
