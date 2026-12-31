@@ -1,13 +1,14 @@
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import TextReveal from "../ui/TextReveal.jsx";
+import Float from "../ui/Float.jsx";
 import DeveloperCaricature from "./DeveloperCaricature.jsx";
 import AbstractGraphic from "./AbstractGraphic.jsx";
 import { site } from "../../data/site.js";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden px-6 pb-20 pt-36 sm:px-10 sm:pt-44">
+    <section className="relative min-h-screen overflow-hidden px-6 pb-20 pt-36 sm:px-10 sm:pt-44">
       <div className="mx-auto max-w-[1600px]">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -19,12 +20,14 @@ export default function Hero() {
           {site.status}
         </motion.div>
 
-        <h1 className="font-sans font-extrabold leading-[0.92] tracking-tightest">
-          <TextReveal
-            text={site.name}
-            className="block text-[clamp(3rem,12vw,9.5rem)]"
-            delay={0.15}
-          />
+        <h1 className="leading-[0.95]">
+          <Float amplitude={10} duration={6}>
+            <TextReveal
+              text={site.name}
+              className="block font-display text-[clamp(3rem,10.5vw,8.75rem)]"
+              delay={0.15}
+            />
+          </Float>
           <div className="mt-5 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4 font-mono text-clamp-h2 font-normal tracking-tight text-muted uppercase">
             <TextReveal text="Information Technology Student" delay={0.35} />
             <span className="hidden sm:inline text-line/80">•</span>

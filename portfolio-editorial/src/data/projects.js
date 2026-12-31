@@ -24,19 +24,19 @@ export const projects = [
   },
   {
     number: "02",
-    slug: "ticketsurge",
-    name: "TicketSurge",
-    category: "Backend / Distributed Systems",
+    slug: "break-it-on-purpose",
+    name: "Break It On Purpose",
+    category: "Cloud / Anomaly Detection",
     year: "2026",
-    oneLiner: "An event-driven ticketing platform designed to prevent seat overselling during flash sales using concurrency-safe bookings, asynchronous processing, and real-time seat updates.",
-    role: "Full-Stack Developer",
-    tools: ["Python", "Django REST Framework", "PostgreSQL", "Redis", "RabbitMQ", "Celery", "React", "Django Channels", "Docker", "Locust"],
-    problem: ["Traditional read-check-write booking flows can allow multiple users to purchase the same last available seat when requests arrive simultaneously. The challenge was to guarantee seat availability remains consistent under high concurrency without making the booking request wait for the entire payment and ticket-generation workflow."],
-    process: ["Designed a concurrency-safe booking workflow using short-lived Redis seat holds, database row-level locking, and atomic conditional updates. Implemented idempotency keys to handle retries, RabbitMQ and Celery for asynchronous booking workflows, and the saga pattern with compensating actions for failures. Added Django Channels WebSockets for real-time seat-status updates and used pytest and Locust to validate correctness and load behavior."],
-    solution: ["Built a full-stack ticket-booking application with a React seat-selection interface and Django REST API. Integrated Redis-based seat holds, transactional booking confirmation, asynchronous payment and ticket-processing steps, failure recovery, and WebSocket updates. Added automated tests for booking flows and concurrency, Docker Compose for running the services, and a Locust-based flash-sale load test."],
-    result: ["Verified 15 automated tests against PostgreSQL, including real-thread concurrency tests. In a Locust test simulating 250 concurrent users competing for 40 seats, the system recorded exactly 40 confirmed bookings, zero overselling, and zero unexpected errors across 2,093 confirmation attempts. Identified and addressed a database connection-exhaustion bottleneck during load testing. The React frontend builds cleanly, although browser-level UI testing and public deployment have not been completed."],
-    cover: "/projects/ticketsurge-cover.svg",
-    github: "https://github.com/ShreyaShirsh/TICKETSURGE",
+    oneLiner: "A self-monitoring AWS web stack that breaks itself on purpose, spots failures early with an unsupervised Isolation Forest, and heals by scaling out through SNS and Lambda.",
+    role: "Co-developer (team of two)",
+    tools: ["AWS (EC2, ALB, Auto Scaling, RDS)", "SNS", "Lambda", "CloudWatch", "Python", "Flask", "scikit-learn", "PostgreSQL"],
+    problem: ["Cloud alarms usually average a metric over one-minute periods, so they react late, and they need a hand-picked metric and threshold for every kind of failure. The question was whether a single unsupervised detector, trained only on normal behaviour and without per-fault tuning, could raise alarms earlier than conventional alarms and drive automatic mitigation."],
+    process: ["Built a small but realistic AWS stack in ap-south-1: an internet-facing Application Load Balancer, an Auto Scaling group of two EC2 instances running a Flask service, and a Single-AZ RDS PostgreSQL database behind a three-tier security-group chain, with an agent sampling metrics every two seconds. Injected faults on purpose at logged instants (CPU saturation, database connection loss and reboot, instance termination, and gradual load, connection-pool and memory faults) to create 37 labelled runs, then trained an Isolation Forest on normal-only data using trend features such as rolling mean, standard deviation, slopes and deltas."],
+    solution: ["Compared three alarm arms on the same runs with the same firing rule: a 60-second CloudWatch-style alarm, a 2-second threshold alarm and the Isolation Forest, so the gain from finer sampling could be separated from the gain from the model. Wired the detector into a detection-to-healing loop in which an alarm publishes to SNS and a Lambda responder scales the Auto Scaling group out, plus scripted start/stop and a nightly auto-stop for cost safety."],
+    result: ["Two-second monitoring alarmed 38.7 s earlier than a 60-second CloudWatch-style alarm on abrupt faults (95% CI [20.4, 58.5] s, 13 paired runs). One unsupervised model covered every fault type without per-fault rules, alarming in all 16 abrupt-fault runs with a one-sample rule. It matched rather than beat a 2-second threshold on the right metric, and an apparent early lead on gradual faults was traced to start-of-run flagging, so it is not claimed. The healing loop was verified in simulation and an offline demo, not against a live fault. All 69 automated tests pass, and the code and dataset are public."],
+    cover: "/projects/break-it-on-purpose-cover.svg",
+    github: "https://github.com/KaChxKC/Break-It-On-Purpose",
   },
   {
     number: "03",
@@ -118,3 +118,7 @@ export function getAdjacentProjects(slug) {
   const next = projects[(index + 1) % projects.length];
   return { prev, next };
 }
+
+// Each cover has a light-theme twin next to it: name-cover.svg -> name-cover-light.svg.
+export const coverFor = (project, theme) =>
+  project.cover && theme === "light" ? project.cover.replace(/\.svg$/, "-light.svg") : project.cover;

@@ -3,7 +3,46 @@
 @tailwind utilities;
 
 :root {
+  /* Light theme (default): warm cream paper and deep warm-charcoal ink.
+     Colours are RGB triplets so Tailwind opacity modifiers keep working. */
+  color-scheme: light;
+  --ink: 40 35 31;
+  --paper: 248 244 238;
+  --muted: 128 118 106;
+  --line: rgba(40, 35, 31, 0.13);
+  /* Home "pages": light warm at the top, a little warmer further down. */
+  --tone-about: #f7f1e8;
+  --tone-work: #f5eee3;
+  --tone-skills: #f3eadd;
+  --tone-experience: #f1e6d7;
+  --tone-contact: #efe2d1;
+  --glow-about: rgba(232, 196, 160, 0.22);
+  --glow-work: rgba(226, 186, 160, 0.2);
+  --glow-skills: rgba(222, 200, 150, 0.2);
+  --glow-experience: rgba(230, 180, 150, 0.2);
+  --glow-contact: rgba(220, 176, 160, 0.22);
+  --stack-shadow: rgba(120, 90, 60, 0.12);
+  --stack-dim: #e6dccd;
+}
+
+[data-theme="dark"] {
   color-scheme: dark;
+  --ink: 245 245 242;
+  --paper: 18 21 28;
+  --muted: 138 138 134;
+  --line: rgba(245, 245, 242, 0.14);
+  --tone-about: #151a24;
+  --tone-work: #181b27;
+  --tone-skills: #141d22;
+  --tone-experience: #1a1a24;
+  --tone-contact: #171c26;
+  --glow-about: rgba(156, 148, 207, 0.1);
+  --glow-work: rgba(120, 150, 210, 0.1);
+  --glow-skills: rgba(127, 184, 168, 0.11);
+  --glow-experience: rgba(217, 185, 138, 0.09);
+  --glow-contact: rgba(200, 150, 180, 0.1);
+  --stack-shadow: rgba(0, 0, 0, 0.35);
+  --stack-dim: #0b0d12;
 }
 
 html {
@@ -29,8 +68,8 @@ body {
 }
 
 ::selection {
-  background: #f5f5f2;
-  color: #0a0a0a;
+  background: rgb(var(--ink));
+  color: rgb(var(--paper));
 }
 
 /* Hide the system cursor only where the custom cursor is actually active
@@ -98,7 +137,18 @@ html.has-custom-cursor button {
 .curtain {
   position: absolute;
   inset: 0;
-  background: #12151c;
+  background: rgb(var(--paper));
   transform-origin: top;
   z-index: 2;
+}
+
+/* Swipeable "What I do" card: grab cursor, unless the custom cursor is on. */
+.swipe-area {
+  cursor: grab;
+}
+.swipe-area:active {
+  cursor: grabbing;
+}
+html.has-custom-cursor .swipe-area {
+  cursor: none;
 }

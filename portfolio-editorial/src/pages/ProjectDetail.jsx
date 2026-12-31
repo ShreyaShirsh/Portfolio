@@ -1,7 +1,8 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
-import { getAdjacentProjects, getProjectBySlug } from "../data/projects.js";
+import { coverFor, getAdjacentProjects, getProjectBySlug } from "../data/projects.js";
+import { useTheme } from "../lib/theme.jsx";
 import TextReveal from "../components/ui/TextReveal.jsx";
 import ImageReveal from "../components/ui/ImageReveal.jsx";
 import PlaceholderImage from "../components/ui/PlaceholderImage.jsx";
@@ -23,14 +24,17 @@ const STORY_SECTIONS = (project) => [
 
 export default function ProjectDetail() {
   const { slug } = useParams();
+  const { theme } = useTheme();
   const project = getProjectBySlug(slug);
 
   if (!project) return <Navigate to="/" replace />;
 
   const { prev, next } = getAdjacentProjects(slug);
 
+  // No fade-in on the page wrapper: the content always shows, even if
+  // animations are delayed; the headings and sections still reveal.
   return (
-    <motion.div initial="initial" animate="animate" exit="exit" variants={pageTransition}>
+    <motion.div initial={false} animate="animate" exit="exit" variants={pageTransition}>
       <article className="px-6 pb-28 pt-32 sm:px-10 sm:pt-40">
         <div className="mx-auto max-w-[1600px]">
           <Link
@@ -49,7 +53,7 @@ export default function ProjectDetail() {
           <h1>
             <TextReveal
               text={project.name}
-              className="text-clamp-h1 font-semibold leading-[1.05] tracking-tightest"
+              className="font-display text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.05]"
             />
           </h1>
 
@@ -58,7 +62,7 @@ export default function ProjectDetail() {
           <ImageReveal className="mt-16 aspect-[16/9] w-full">
             {project.cover ? (
               <img
-                src={project.cover}
+                src={coverFor(project, theme)}
                 alt={`${project.name} cover`}
                 className="h-full w-full border border-line object-cover"
               />

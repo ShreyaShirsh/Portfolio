@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import { Sparkles, Terminal, Code2, Cpu, Coffee } from "lucide-react";
+import { useTheme } from "../../lib/theme.jsx";
 
 /**
  * DeveloperCaricature
@@ -12,6 +13,8 @@ import { Sparkles, Terminal, Code2, Cpu, Coffee } from "lucide-react";
  */
 export default function DeveloperCaricature() {
   const cardRef = useRef(null);
+  // Light mode keeps the character as is and lightens the card around her.
+  const light = useTheme().theme === "light";
   const [isHovered, setIsHovered] = useState(false);
   const [isBlinking, setIsBlinking] = useState(false);
   const [isWinking, setIsWinking] = useState(false);
@@ -131,21 +134,34 @@ export default function DeveloperCaricature() {
           transformStyle: "preserve-3d",
         }}
         data-cursor="CLICK ME"
-        className="group relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-line bg-gradient-to-b from-[#131317] via-[#0d0d10] to-[#08080a] shadow-2xl transition-shadow duration-500 hover:border-line/60 hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)] cursor-pointer"
+        className={`group relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-line bg-gradient-to-b transition-shadow duration-500 cursor-pointer ${
+          light
+            ? "from-[#fdf9f3] via-[#f7eee3] to-[#efe2d1] shadow-[0_24px_50px_-22px_rgba(120,90,60,0.4)] hover:shadow-[0_28px_60px_-20px_rgba(120,90,60,0.5)]"
+            : "from-[#131317] via-[#0d0d10] to-[#08080a] shadow-2xl hover:border-line/60 hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
+        }`}
       >
         {/* Subtle background ambient mesh glow behind caricature */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(99,102,241,0.18)_0%,transparent_65%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(244,63,94,0.12)_0%,transparent_50%)]" />
+        {light ? (
+          <>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(236,184,150,0.38)_0%,transparent_65%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(196,170,224,0.28)_0%,transparent_50%)]" />
+          </>
+        ) : (
+          <>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(99,102,241,0.18)_0%,transparent_65%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(244,63,94,0.12)_0%,transparent_50%)]" />
+          </>
+        )}
 
         {/* Top-left corner editorial badge */}
         <div className="absolute left-4 top-4 z-30 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted/70">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className={`h-1.5 w-1.5 rounded-full animate-pulse ${light ? "bg-emerald-500" : "bg-emerald-400"}`} />
           <span>SHREYA.DEV</span>
         </div>
 
         {/* Top-right tech badge */}
         <div className="absolute right-4 top-4 z-30 font-mono text-[9px] uppercase tracking-widest text-muted/50">
-          IT_2026
+          IT_2024
         </div>
 
         {/* Floating Code Sparks (Spawned on Click) */}
@@ -175,7 +191,9 @@ export default function DeveloperCaricature() {
         >
           <svg
             viewBox="0 0 400 480"
-            className="h-full w-full max-h-[440px] drop-shadow-[0_15px_30px_rgba(0,0,0,0.6)]"
+            className={`h-full w-full max-h-[440px] ${
+              light ? "drop-shadow-[0_15px_24px_rgba(120,90,60,0.28)]" : "drop-shadow-[0_15px_30px_rgba(0,0,0,0.6)]"
+            }`}
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -437,7 +455,9 @@ export default function DeveloperCaricature() {
         </motion.div>
 
         {/* Bottom Interactive Status Bar */}
-        <div className="absolute bottom-3 inset-x-3 z-30 flex items-center justify-between rounded-full border border-line/40 bg-black/60 px-3 py-1.5 backdrop-blur-md transition-colors hover:border-line hover:bg-black/80">
+        <div className={`absolute bottom-3 inset-x-3 z-30 flex items-center justify-between rounded-full border px-3 py-1.5 backdrop-blur-md transition-colors hover:border-line ${
+            light ? "border-line bg-paper/75 hover:bg-paper/95" : "border-line/40 bg-black/60 hover:bg-black/80"
+          }`}>
           <div className="flex items-center gap-2 font-mono text-[11px] text-ink">
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -448,7 +468,7 @@ export default function DeveloperCaricature() {
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="flex items-center gap-2"
               >
-                <CurrentStatusIcon size={12} className="text-emerald-400" />
+                <CurrentStatusIcon size={12} className={light ? "text-emerald-600" : "text-emerald-400"} />
                 <span className="truncate max-w-[190px]">{STATUSES[statusIndex].text}</span>
               </motion.span>
             </AnimatePresence>

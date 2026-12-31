@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
 import { experience } from "../../data/experience.js";
 import TextReveal from "../ui/TextReveal.jsx";
+import Float from "../ui/Float.jsx";
 import { fadeUp, staggerContainer, viewportOnce } from "../../lib/motion.js";
 
 export default function Experience() {
   return (
-    <section id="experience" className="border-t border-line px-6 py-28 sm:px-10 sm:py-36">
+    <section className="px-6 py-28 sm:px-10 sm:py-36">
       <div className="mx-auto max-w-[1600px]">
         <div className="mb-16 flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-muted">
           <span>04</span>
@@ -14,10 +15,12 @@ export default function Experience() {
         </div>
 
         <h2 className="mb-16">
-          <TextReveal
-            text="EXPERIENCE & EDUCATION"
-            className="text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[0.95] tracking-tightest"
-          />
+          <Float delay={1.2}>
+            <TextReveal
+              text="EXPERIENCE"
+              className="font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-[1]"
+            />
+          </Float>
         </h2>
 
         <motion.div variants={staggerContainer(0.1)} initial="hidden" whileInView="show" viewport={viewportOnce}>

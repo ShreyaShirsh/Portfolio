@@ -13,7 +13,7 @@ export default function AbstractGraphic({ className = "" }) {
   return (
     <svg
       viewBox="0 0 400 400"
-      className={className}
+      className={`text-ink ${className}`}
       aria-hidden="true"
       style={{ overflow: "visible" }}
     >
@@ -22,7 +22,8 @@ export default function AbstractGraphic({ className = "" }) {
         cy="200"
         r="150"
         fill="none"
-        stroke="rgba(245,245,242,0.5)"
+        stroke="currentColor"
+        strokeOpacity="0.5"
         strokeWidth="0.75"
         strokeDasharray="4 10"
         animate={reducedMotion ? undefined : { rotate: 360 }}
@@ -34,7 +35,8 @@ export default function AbstractGraphic({ className = "" }) {
         cy="200"
         r="118"
         fill="none"
-        stroke="rgba(245,245,242,0.3)"
+        stroke="currentColor"
+        strokeOpacity="0.3"
         strokeWidth="0.5"
         animate={reducedMotion ? undefined : { rotate: -360 }}
         transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
@@ -45,12 +47,12 @@ export default function AbstractGraphic({ className = "" }) {
         transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
         style={{ transformOrigin: "200px 200px" }}
       >
-        <line x1="200" y1="30" x2="200" y2="60" stroke="#f5f5f2" strokeWidth="1" />
-        <line x1="200" y1="340" x2="200" y2="370" stroke="#f5f5f2" strokeWidth="1" />
-        <line x1="30" y1="200" x2="60" y2="200" stroke="#f5f5f2" strokeWidth="1" />
-        <line x1="340" y1="200" x2="370" y2="200" stroke="#f5f5f2" strokeWidth="1" />
+        <line x1="200" y1="30" x2="200" y2="60" stroke="currentColor" strokeWidth="1" />
+        <line x1="200" y1="340" x2="200" y2="370" stroke="currentColor" strokeWidth="1" />
+        <line x1="30" y1="200" x2="60" y2="200" stroke="currentColor" strokeWidth="1" />
+        <line x1="340" y1="200" x2="370" y2="200" stroke="currentColor" strokeWidth="1" />
       </motion.g>
-      <circle cx="200" cy="200" r="3" fill="#f5f5f2" />
+      <circle cx="200" cy="200" r="3" fill="currentColor" />
     </svg>
   );
 }

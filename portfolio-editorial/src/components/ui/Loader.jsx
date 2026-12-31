@@ -79,7 +79,7 @@ export default function Loader({ onComplete }) {
 
   // Shared visual scene rendered identically inside both curtain halves
   const renderStageContent = () => (
-    <div className="relative w-screen h-screen flex flex-col items-center justify-center overflow-hidden bg-[#12151c]">
+    <div className="relative w-screen h-screen flex flex-col items-center justify-center overflow-hidden bg-paper">
       {/* PHASE 0: Tiny Typography (0s - 1s) */}
       <AnimatePresence>
         {phase === 0 && (
@@ -170,7 +170,7 @@ export default function Loader({ onComplete }) {
             animate={{ scaleX: 1, opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-1/2 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-ink to-transparent shadow-[0_0_16px_rgba(245,245,242,1)] z-[110] origin-left pointer-events-none"
+            className="absolute top-1/2 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-ink to-transparent shadow-[0_0_16px_rgb(var(--ink))] z-[110] origin-left pointer-events-none"
           />
         )}
       </AnimatePresence>

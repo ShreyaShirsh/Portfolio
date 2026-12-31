@@ -15,6 +15,6 @@ export const site = {
   links: {
     github: "https://github.com/ShreyaShirsh",
     linkedin: "https://www.linkedin.com/in/shreya-shirsh-bbb941346",
-    resume: "https://drive.google.com/file/d/1zka-iks7aEezR3hocYIJV0sBV5qg-LhJ/view?usp=sharing",
+    resume: "/Shreya_Shirsh_Resume.pdf",
   },
 };

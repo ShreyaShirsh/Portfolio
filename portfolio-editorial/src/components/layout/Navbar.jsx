@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { site } from "../../data/site.js";
+import { useTheme } from "../../lib/theme.jsx";
 
 const NAV_ITEMS = [
   { href: "/#work", label: "WORK" },
@@ -15,6 +16,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const { theme, toggle } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -64,20 +66,43 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <span className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-muted sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-ink" />
-            {site.status}
-          </span>
+          <div className="relative z-10 flex items-center gap-5">
+            <span className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-muted sm:flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+              {site.status}
+            </span>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            className="relative z-10 flex items-center justify-center md:hidden"
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+              className="grid h-9 w-9 place-items-center rounded-full border border-line text-ink transition-colors duration-300 hover:bg-ink hover:text-paper"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={theme}
+                  initial={{ rotate: -90, opacity: 0, scale: 0.6 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: 90, opacity: 0, scale: 0.6 }}
+                  transition={{ duration: 0.25 }}
+                  className="grid place-items-center"
+                >
+                  {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+                </motion.span>
+              </AnimatePresence>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              className="flex items-center justify-center md:hidden"
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </nav>
       </motion.header>
 

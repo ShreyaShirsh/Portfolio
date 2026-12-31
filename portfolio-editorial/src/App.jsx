@@ -10,10 +10,12 @@ import Loader from "./components/ui/Loader.jsx";
 import Home from "./pages/Home.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import { useTheme } from "./lib/theme.jsx";
 
 export default function App() {
   const location = useLocation();
   const [loading, setLoading] = useState(true);
+  const { theme } = useTheme();
 
   // Reset scroll the instant the route changes — before the outgoing page
   // finishes its exit animation — so there's never a moment where the
@@ -25,7 +27,8 @@ export default function App() {
   return (
     <div className="relative min-h-screen">
       {loading && <Loader onComplete={() => setLoading(false)} />}
-      <DynamicBackground />
+      {/* Remount on theme change so the scroll palette swaps cleanly. */}
+      <DynamicBackground key={theme} theme={theme} />
       <Grain />
       <CustomCursor />
       <Navbar />
